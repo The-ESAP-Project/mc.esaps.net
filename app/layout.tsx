@@ -25,6 +25,28 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.ico",
   },
+  openGraph: {
+    title: "喵喵ap~!",
+    description: "欢迎来到喵喵ap~! MC服务器官方网站！",
+    url: "https://mc.esaps.net",
+    siteName: "喵喵ap~!",
+    locale: "zh_CN",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.webp",
+        width: 1200,
+        height: 630,
+        alt: "喵喵ap~! Minecraft 服务器",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "喵喵ap~!",
+    description: "欢迎来到喵喵ap~! MC服务器官方网站！",
+    images: ["/og-image.webp"],
+  },
 };
 
 export default function RootLayout({
