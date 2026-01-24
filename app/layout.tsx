@@ -20,14 +20,48 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "喵喵ap~!",
-  description: "欢迎来到喵喵ap~! MC服务器官方网站！",
+  metadataBase: new URL("https://mc.esaps.net"),
+  title: {
+    default: "喵喵ap~! | Minecraft 服务器",
+    template: "%s | 喵喵ap~!",
+  },
+  description:
+    "欢迎来到喵喵ap~! Minecraft 服务器官方网站！一个温馨友好的 MC 社区，支持 Java 版和基岩版，快来加入我们一起冒险吧！",
+  keywords: [
+    "Minecraft",
+    "MC服务器",
+    "我的世界",
+    "喵喵ap",
+    "Minecraft服务器",
+    "MC社区",
+    "多人联机",
+    "Java版",
+    "基岩版",
+  ],
+  authors: [{ name: "喵喵ap~!", url: "https://mc.esaps.net" }],
+  creator: "喵喵ap~!",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   icons: {
     icon: "/favicon.ico",
+    apple: "/favicon.ico",
+  },
+  alternates: {
+    canonical: "https://mc.esaps.net",
   },
   openGraph: {
-    title: "喵喵ap~!",
-    description: "欢迎来到喵喵ap~! MC服务器官方网站！",
+    title: "喵喵ap~! | Minecraft 服务器",
+    description:
+      "欢迎来到喵喵ap~! Minecraft 服务器官方网站！一个温馨友好的 MC 社区，快来加入我们一起冒险吧！",
     url: "https://mc.esaps.net",
     siteName: "喵喵ap~!",
     locale: "zh_CN",
@@ -43,8 +77,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "喵喵ap~!",
-    description: "欢迎来到喵喵ap~! MC服务器官方网站！",
+    title: "喵喵ap~! | Minecraft 服务器",
+    description:
+      "欢迎来到喵喵ap~! Minecraft 服务器官方网站！一个温馨友好的 MC 社区，快来加入我们一起冒险吧！",
     images: ["/og-image.webp"],
   },
 };
@@ -57,6 +92,24 @@ export default function RootLayout({
   return (
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "喵喵ap~!",
+              description:
+                "欢迎来到喵喵ap~! Minecraft 服务器官方网站！一个温馨友好的 MC 社区。",
+              url: "https://mc.esaps.net",
+              potentialAction: {
+                "@type": "SearchAction",
+                target: "https://mc.esaps.net/?q={search_term_string}",
+                "query-input": "required name=search_term_string",
+              },
+            }),
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
