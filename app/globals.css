@@ -6,7 +6,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+  --font-heading: var(--font-fredoka), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -88,38 +89,43 @@
 }
 
 .dark {
-  /* 深色模式暂时与浅色保持一致 */
-  --background: oklch(0.98 0.005 60);
-  --foreground: oklch(0.15 0.01 60);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0.01 60);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.01 60);
-  --primary: oklch(0.65 0.18 55);
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.94 0.01 60);
-  --secondary-foreground: oklch(0.25 0.01 60);
-  --muted: oklch(0.94 0.01 60);
-  --muted-foreground: oklch(0.45 0.02 60);
-  --accent: oklch(0.96 0.02 55);
-  --accent-foreground: oklch(0.25 0.01 60);
+  /* 深色模式 - 暖调深色 */
+  --background: oklch(0.13 0.015 60);
+  --foreground: oklch(0.92 0.01 60);
+  /* 卡片 - 稍亮的深色 */
+  --card: oklch(0.18 0.012 60);
+  --card-foreground: oklch(0.92 0.01 60);
+  --popover: oklch(0.18 0.012 60);
+  --popover-foreground: oklch(0.92 0.01 60);
+  /* 主色 - 暗底需要更亮的橙 */
+  --primary: oklch(0.72 0.16 55);
+  --primary-foreground: oklch(0.13 0.015 60);
+  /* 次要色 - 深暖灰 */
+  --secondary: oklch(0.22 0.01 60);
+  --secondary-foreground: oklch(0.88 0.01 60);
+  --muted: oklch(0.22 0.01 60);
+  --muted-foreground: oklch(0.60 0.02 60);
+  --accent: oklch(0.25 0.015 55);
+  --accent-foreground: oklch(0.92 0.01 60);
   --destructive: oklch(0.55 0.22 25);
-  --border: oklch(0.88 0.01 60);
-  --input: oklch(0.94 0.01 60);
-  --ring: oklch(0.65 0.18 55);
-  --chart-1: oklch(0.65 0.18 55);
-  --chart-2: oklch(0.70 0.15 80);
-  --chart-3: oklch(0.60 0.15 35);
-  --chart-4: oklch(0.55 0.12 20);
-  --chart-5: oklch(0.75 0.10 90);
-  --sidebar: oklch(0.96 0.005 60);
-  --sidebar-foreground: oklch(0.15 0.01 60);
-  --sidebar-primary: oklch(0.65 0.18 55);
-  --sidebar-primary-foreground: oklch(0.98 0 0);
-  --sidebar-accent: oklch(0.94 0.01 60);
-  --sidebar-accent-foreground: oklch(0.25 0.01 60);
-  --sidebar-border: oklch(0.88 0.01 60);
-  --sidebar-ring: oklch(0.65 0.18 55);
+  /* 边框 - 深色系 */
+  --border: oklch(0.28 0.01 60);
+  --input: oklch(0.22 0.01 60);
+  --ring: oklch(0.72 0.16 55);
+  /* 图表色 - 暗底版本 */
+  --chart-1: oklch(0.72 0.16 55);
+  --chart-2: oklch(0.75 0.14 80);
+  --chart-3: oklch(0.65 0.14 35);
+  --chart-4: oklch(0.60 0.12 20);
+  --chart-5: oklch(0.78 0.10 90);
+  --sidebar: oklch(0.15 0.012 60);
+  --sidebar-foreground: oklch(0.92 0.01 60);
+  --sidebar-primary: oklch(0.72 0.16 55);
+  --sidebar-primary-foreground: oklch(0.13 0.015 60);
+  --sidebar-accent: oklch(0.22 0.01 60);
+  --sidebar-accent-foreground: oklch(0.88 0.01 60);
+  --sidebar-border: oklch(0.28 0.01 60);
+  --sidebar-ring: oklch(0.72 0.16 55);
 }
 
 @layer base {
@@ -128,6 +134,9 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
   }
 }
 
@@ -149,10 +158,22 @@
   background: oklch(0.65 0.12 55);
 }
 
+.dark ::-webkit-scrollbar-thumb {
+  background: oklch(0.35 0.06 55);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.45 0.08 55);
+}
+
 /* 选中文字样式 */
 ::selection {
   background: oklch(0.65 0.18 55 / 0.25);
   color: oklch(0.15 0.01 60);
+}
+.dark ::selection {
+  background: oklch(0.72 0.16 55 / 0.35);
+  color: oklch(0.95 0.01 60);
 }
 
 /* 渐变背景工具类 */
@@ -164,6 +185,14 @@
     oklch(0.98 0.01 70) 100%
   );
 }
+.dark .gradient-warm {
+  background: linear-gradient(
+    135deg,
+    oklch(0.13 0.015 60) 0%,
+    oklch(0.15 0.02 55) 50%,
+    oklch(0.14 0.01 70) 100%
+  );
+}
 
 .gradient-hero {
   background:
@@ -171,12 +200,23 @@
     radial-gradient(ellipse 60% 40% at 80% 50%, oklch(0.70 0.15 80 / 0.1), transparent),
     linear-gradient(180deg, oklch(0.98 0.005 60) 0%, oklch(0.96 0.015 55) 100%);
 }
+.dark .gradient-hero {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.72 0.16 55 / 0.25), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 50%, oklch(0.75 0.14 80 / 0.15), transparent),
+    linear-gradient(180deg, oklch(0.13 0.015 60) 0%, oklch(0.11 0.012 55) 100%);
+}
 
 /* 光效 */
 .glow-primary {
   box-shadow:
     0 0 20px oklch(0.65 0.18 55 / 0.2),
     0 0 40px oklch(0.65 0.18 55 / 0.1);
+}
+.dark .glow-primary {
+  box-shadow:
+    0 0 20px oklch(0.72 0.16 55 / 0.35),
+    0 0 40px oklch(0.72 0.16 55 / 0.2);
 }
 
 /* 卡片悬浮效果 */
@@ -189,10 +229,21 @@
     0 8px 30px oklch(0.65 0.18 55 / 0.12),
     0 0 0 1px oklch(0.65 0.18 55 / 0.08);
 }
+.dark .card-hover:hover {
+  box-shadow:
+    0 8px 30px oklch(0.72 0.16 55 / 0.2),
+    0 0 0 1px oklch(0.72 0.16 55 / 0.15);
+}
 
 /* 渐变文字 */
 .text-gradient {
   background: linear-gradient(135deg, oklch(0.55 0.2 45), oklch(0.65 0.18 55), oklch(0.70 0.15 70));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.dark .text-gradient {
+  background: linear-gradient(135deg, oklch(0.65 0.18 45), oklch(0.72 0.16 55), oklch(0.78 0.14 70));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -203,5 +254,11 @@
   background-image:
     linear-gradient(oklch(0.65 0.18 55 / 0.03) 1px, transparent 1px),
     linear-gradient(90deg, oklch(0.65 0.18 55 / 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.dark .bg-grid {
+  background-image:
+    linear-gradient(oklch(0.72 0.16 55 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.72 0.16 55 / 0.08) 1px, transparent 1px);
   background-size: 40px 40px;
 }
