@@ -1,5 +1,5 @@
-"use client";
-
+import { motion } from "framer-motion";
+import { Download, FolderOpen, Server, UserCheck } from "lucide-react";
 import {
 	Accordion,
 	AccordionContent,
@@ -7,8 +7,6 @@ import {
 	AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Card } from "@/components/ui/card";
-import { motion } from "framer-motion";
-import { Download, FolderOpen, Server, UserCheck } from "lucide-react";
 
 const steps = [
 	{

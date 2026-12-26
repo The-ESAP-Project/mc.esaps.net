@@ -1,26 +1,18 @@
 {
-	"$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
-	"organizeImports": {
-		"enabled": true
-	},
-	"linter": {
-		"enabled": true,
-		"rules": {
-			"recommended": true,
-			"correctness": {
-				"noUnusedImports": "warn",
-				"noUnusedVariables": "warn"
-			},
-			"style": {
-				"noNonNullAssertion": "off"
-			},
-			"suspicious": {
-				"noExplicitAny": "off"
-			},
-			"security": {
-				"noDangerouslySetInnerHtml": "off"
-			}
-		}
+	"$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+	"files": {
+		"includes": [
+			"**",
+			"!**/.next",
+			"!**/dist",
+			"!**/.astro",
+			"!**/*.astro",
+			"!**/out",
+			"!**/build",
+			"!**/node_modules",
+			"!**/public",
+			"!**/.impeccable"
+		]
 	},
 	"formatter": {
 		"enabled": true,
@@ -34,7 +26,28 @@
 			"semicolons": "always"
 		}
 	},
-	"files": {
-		"ignore": [".next", "node_modules", "dist", "build"]
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
+		}
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"preset": "recommended",
+			"suspicious": {
+				"noExplicitAny": "off"
+			},
+			"style": {
+				"noNonNullAssertion": "off"
+			},
+			"a11y": {
+				"useButtonType": "off",
+				"noSvgWithoutTitle": "off"
+			},
+			"complexity": {
+				"noImportantStyles": "off"
+			}
+		}
 	}
 }

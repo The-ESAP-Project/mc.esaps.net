@@ -1,9 +1,7 @@
-"use client";
-
-import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { Check, ChevronDown, Copy } from "lucide-react";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 
 export function HeroSection() {
 	const [copied, setCopied] = useState(false);
