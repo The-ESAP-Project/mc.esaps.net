@@ -1,0 +1,67 @@
+---
+import { Button } from "@/components/ui/Button";
+import { SITE } from "@/lib/site";
+
+interface Props {
+	/** "" on the homepage; "/" on subpages so anchor links return home. */
+	base?: string;
+}
+
+const { base = "" } = Astro.props;
+const nav = [
+	{ href: `${base}#join`, label: "进服教程" },
+	{ href: `${base}#download`, label: "整合包" },
+	{ href: `${base}#features`, label: "服务器特色" },
+	{ href: `${base}#rules`, label: "规则" },
+	{ href: SITE.library, label: "公开材质库" },
+];
+---
+
+<div class="border-b border-primary/25 bg-primary-soft">
+	<p class="mx-auto max-w-6xl px-4 py-2 text-center text-sm font-medium text-foreground sm:px-6">
+		喵喵 ap~! 第一周目火热开荒中
+	</p>
+</div>
+<header class="sticky top-0 z-40 border-b border-border bg-background/95">
+	<div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+		<a href="/" class="flex shrink-0 items-center gap-2 font-heading text-lg font-semibold tracking-tight">
+			<span class="grid size-8 place-items-center rounded-lg bg-primary text-sm font-bold text-primary-foreground" aria-hidden="true">
+				ap
+			</span>
+			<span>喵喵 ap~!</span>
+		</a>
+
+		<nav aria-label="主导航" class="hidden items-center gap-1 md:flex">
+			{nav.map((item) => (
+				<a
+					href={item.href}
+					class="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+				>
+					{item.label}
+				</a>
+			))}
+		</nav>
+
+		<div class="flex shrink-0 items-center gap-2">
+			<Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
+				<a href={SITE.skinSiteLogin}>登录</a>
+			</Button>
+			<Button asChild size="sm">
+				<a href={SITE.skinSiteEntry}>进入皮肤站</a>
+			</Button>
+		</div>
+	</div>
+	<nav
+		aria-label="页面导航"
+		class="flex gap-1 overflow-x-auto border-t border-border px-4 py-2 md:hidden"
+	>
+		{nav.map((item) => (
+			<a
+				href={item.href}
+				class="shrink-0 rounded-md px-2.5 py-1.5 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
+			>
+				{item.label}
+			</a>
+		))}
+	</nav>
+</header>

@@ -1,0 +1,21 @@
+export const SITE = {
+	name: "喵喵 ap~!",
+	url: "https://mc.esaps.net",
+	serverAddress: "mc.esaps.net",
+	authServer: "https://mc.esaps.net",
+	yggdrasilRoot: "https://mc.esaps.net/api/yggdrasil",
+	skinSiteEntry: "/app",
+	skinSiteLogin: "/app/login",
+	skinSiteRegister: "/app/register",
+	skinSiteAccount: "/app/account",
+	skinSiteWardrobe: "/app/account/wardrobe",
+	terms: "/app/tos",
+	privacy: "/app/privacy",
+	library: "/textures/",
+	libraryList: "/textures/",
+	map: "https://map.mc.esaps.host",
+	modpack: {
+		cn: "https://esap.cc/meowap.in",
+		intl: "https://esap.cc/meowap.out",
+	},
+} as const;

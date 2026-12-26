@@ -1,0 +1,79 @@
+---
+import { Download, Globe, Info, MapPin } from "lucide-react";
+import { buttonVariants } from "@/components/ui/Button";
+import { SITE } from "@/lib/site";
+---
+
+<section id="download" class="border-b border-border py-20">
+	<div class="mx-auto max-w-5xl px-4 sm:px-6">
+		<div class="max-w-2xl">
+			<h2 class="text-3xl font-bold sm:text-4xl">下载整合包</h2>
+			<p class="mt-3 text-base text-muted-foreground">选一个离你近的下载源。整合包里已经放好 PCL2 启动器，解压就能用。</p>
+		</div>
+
+		<div class="mt-12 grid gap-5 md:grid-cols-2">
+			<div class="flex flex-col rounded-2xl border-2 border-primary/40 bg-card p-6">
+				<div class="flex items-center gap-3">
+					<span class="grid size-10 place-items-center rounded-lg bg-primary-soft text-primary">
+						<MapPin className="size-5" />
+					</span>
+					<div>
+						<h3 class="text-lg font-semibold">国内下载</h3>
+						<p class="text-sm text-muted-foreground">中国大陆用户推荐</p>
+					</div>
+				</div>
+				<p class="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">
+					整合包压缩文件，内置 PCL2 启动器与当前整合包配置。
+				</p>
+				<a
+					href={SITE.modpack.cn}
+					target="_blank"
+					rel="noopener noreferrer"
+					class={`${buttonVariants({ size: "lg" })} mt-6 w-full`}
+				>
+					<Download />
+					立即下载
+				</a>
+				<p class="mt-2 text-center font-mono text-xs text-muted-foreground">esap.cc/meowap.in</p>
+			</div>
+
+			<div class="flex flex-col rounded-2xl border border-border bg-card p-6">
+				<div class="flex items-center gap-3">
+					<span class="grid size-10 place-items-center rounded-lg bg-secondary text-foreground">
+						<Globe className="size-5" />
+					</span>
+					<div>
+						<h3 class="text-lg font-semibold">国外下载</h3>
+						<p class="text-sm text-muted-foreground">海外用户推荐</p>
+					</div>
+				</div>
+				<p class="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">
+					内容与国内源相同，海外访问速度更快。
+				</p>
+				<a
+					href={SITE.modpack.intl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class={`${buttonVariants({ variant: "outline", size: "lg" })} mt-6 w-full`}
+				>
+					<Download />
+					Download
+				</a>
+				<p class="mt-2 text-center font-mono text-xs text-muted-foreground">esap.cc/meowap.out</p>
+			</div>
+		</div>
+
+		<div class="mt-8 rounded-xl border border-border bg-secondary/50 p-5">
+			<div class="flex items-center gap-2 text-sm font-semibold text-foreground">
+				<Info className="size-4 text-muted-foreground" />
+				下载须知
+			</div>
+			<ul class="mt-3 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
+				<li>整合包已内置 PCL2 启动器</li>
+				<li>登录方式选正版或皮肤站外置登录</li>
+				<li>建议给游戏分配至少 4GB 内存</li>
+				<li>下载慢或失败时换另一个下载源</li>
+			</ul>
+		</div>
+	</div>
+</section>

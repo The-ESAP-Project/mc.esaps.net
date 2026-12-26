@@ -1,0 +1,37 @@
+---
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { TextureDetail } from "@/components/library/TextureDetail";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import type { LibraryTexture } from "@/lib/library";
+import { fetchPublishedTextureIds } from "@/lib/library";
+import { SITE } from "@/lib/site";
+
+export async function getStaticPaths() {
+	const ids = await fetchPublishedTextureIds(SITE.url);
+	return ids.map((id) => ({ params: { id: String(id) } }));
+}
+
+const { id } = Astro.params;
+const response = await fetch(`${SITE.url}/api/v1/pub/texture-library/textures/${id}`, {
+	headers: { Accept: "application/json", "User-Agent": "mc.esaps.net-build" },
+});
+if (!response.ok) throw new Error(`texture ${id} returned ${response.status}`);
+const envelope = (await response.json()) as { code: string; data: LibraryTexture };
+if (envelope.code !== "success") throw new Error(`texture ${id} not found`);
+const texture = envelope.data;
+const name = texture.display_name?.trim() || texture.name;
+---
+
+<BaseLayout
+	title={`${name} | 公开材质库 | 喵喵 ap~!`}
+	description={`查看并复制 ${name} 到你的 Minecraft 衣柜，来自喵喵 ap~! 公开材质库。`}
+>
+	<Header base="/" />
+	<main id="main" class="py-10 sm:py-14">
+		<div class="mx-auto max-w-6xl px-4 sm:px-6">
+			<TextureDetail client:load texture={texture} />
+		</div>
+	</main>
+	<Footer base="/" />
+</BaseLayout>

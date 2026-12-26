@@ -1,0 +1,54 @@
+---
+import { DatabaseBackup, ShieldX, Sparkles, Users } from "lucide-react";
+
+const features = [
+	{
+		icon: Sparkles,
+		title: "原版生电",
+		description: "不装模组的原版生存与红石玩法，和朋友一起从零开荒、造刷怪塔、搭生电机器。",
+	},
+	{
+		icon: DatabaseBackup,
+		title: "稳定运行与备份",
+		description: "服务器持续在线，定期备份世界数据，存档出了问题也能找回。",
+	},
+	{
+		icon: ShieldX,
+		title: "反作弊",
+		description: "配置反作弊检测，配合人工巡查，尽量让大家的成果不被破坏。",
+	},
+	{
+		icon: Users,
+		title: "友好社区",
+		description: "一群愿意互帮互助的玩家，欢迎新人和老手一起探索、建造和冒险。",
+	},
+] as const;
+---
+
+<section id="features" class="border-b border-border py-20">
+	<div class="mx-auto max-w-6xl px-4 sm:px-6">
+		<div class="max-w-2xl">
+			<h2 class="text-3xl font-bold sm:text-4xl">服务器特色</h2>
+			<p class="mt-3 text-base text-muted-foreground">
+				我们想把「原版生电 + 稳定存档 + 好朋友」这三件事做好。
+			</p>
+		</div>
+
+		<dl class="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+			{features.map((feature) => {
+				const Icon = feature.icon;
+				return (
+					<div class="flex gap-4">
+						<span class="grid size-11 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
+							<Icon className="size-5" />
+						</span>
+						<div>
+							<dt class="text-lg font-semibold text-foreground">{feature.title}</dt>
+							<dd class="mt-1.5 text-sm leading-relaxed text-muted-foreground">{feature.description}</dd>
+						</div>
+					</div>
+				);
+			})}
+		</dl>
+	</div>
+</section>

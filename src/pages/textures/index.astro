@@ -1,0 +1,47 @@
+---
+import { ShieldCheck, Upload } from "lucide-react";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { LibraryExplorer } from "@/components/library/LibraryExplorer";
+import { buttonVariants } from "@/components/ui/Button";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { SITE } from "@/lib/site";
+---
+
+<BaseLayout
+	title="公开材质库 | 喵喵 ap~!"
+	description="喵喵 ap~! Minecraft 服务器公开材质库：浏览玩家分享的已发布皮肤与披风，复制到自己的衣柜。"
+>
+	<Header base="/" />
+	<main id="main" class="py-12 sm:py-16">
+		<div class="mx-auto max-w-6xl px-4 sm:px-6">
+			<div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+				<div class="max-w-2xl">
+					<h1 class="text-4xl font-bold sm:text-5xl">公开材质库</h1>
+					<p class="mt-4 text-base leading-relaxed text-muted-foreground">
+						玩家分享的皮肤和披风，经管理员审核后展示在这里。喜欢哪件，就复制到自己的衣柜，再到皮肤站里绑定给角色。
+					</p>
+				</div>
+				<div class="flex shrink-0 flex-wrap gap-2">
+					<a href={SITE.skinSiteWardrobe} class={buttonVariants({ size: "sm" })}>
+						<Upload />
+						上传自己的材质
+					</a>
+					<a href={SITE.skinSiteLogin} class={buttonVariants({ variant: "outline", size: "sm" })}>
+						登录皮肤站
+					</a>
+				</div>
+			</div>
+
+			<div class="mt-10">
+				<LibraryExplorer client:load />
+			</div>
+
+			<div class="mt-12 flex items-start gap-3 rounded-xl border border-border bg-secondary/50 p-4 text-sm text-muted-foreground">
+				<ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" />
+				<p>材质库只展示已通过审核的公开材质。复制到衣柜后，你可以在皮肤站随时解除绑定或删除副本。</p>
+			</div>
+		</div>
+	</main>
+	<Footer base="/" />
+</BaseLayout>
