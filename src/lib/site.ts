@@ -13,9 +13,10 @@ export const SITE = {
 	privacy: "/app/privacy",
 	library: "/textures/",
 	libraryList: "/textures/",
-	map: "https://map.mc.esaps.host",
 	modpack: {
 		cn: "https://esap.cc/meowap.in",
 		intl: "https://esap.cc/meowap.out",
 	},
+	/** 二周目开启时间：2027-01-01 00:00 北京时间（CST, UTC+8）。 */
+	roundTwoStart: Date.UTC(2026, 11, 31, 16, 0, 0),
 } as const;

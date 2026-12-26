@@ -104,7 +104,7 @@ export function LibraryExplorer() {
 
 	return (
 		<div>
-			<div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-3 sm:flex-row sm:items-center sm:justify-between">
+			<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 				<fieldset className="flex gap-1">
 					<legend className="sr-only">材质类型</legend>
 					{TYPE_OPTIONS.map((option) => (
@@ -114,10 +114,10 @@ export function LibraryExplorer() {
 							aria-pressed={typeFilter === option.value}
 							onClick={() => setTypeFilter(option.value)}
 							className={cn(
-								"rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
+								"rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
 								typeFilter === option.value
-									? "bg-primary text-primary-foreground"
-									: "text-muted-foreground hover:bg-accent hover:text-foreground",
+									? "bg-accent text-accent-foreground"
+									: "text-muted-foreground hover:text-foreground",
 							)}
 						>
 							{option.label}
@@ -143,13 +143,13 @@ export function LibraryExplorer() {
 									setQueryInput("");
 									setQuery("");
 								}}
-								className="absolute top-1/2 right-2 grid size-6 -translate-y-1/2 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
+								className="absolute top-1/2 right-2 grid size-6 -translate-y-1/2 place-items-center rounded-md text-muted-foreground hover:text-foreground"
 							>
 								<X className="size-3.5" />
 							</button>
 						) : null}
 					</div>
-					<Button type="submit" variant="outline" size="sm" className="h-10">
+					<Button type="submit" variant="secondary" size="sm" className="h-10">
 						搜索
 					</Button>
 				</form>
@@ -169,9 +169,9 @@ export function LibraryExplorer() {
 					aria-hidden="true"
 				>
 					{Array.from({ length: 8 }, (_, index) => `skeleton-${index}`).map((key) => (
-						<div key={key} className="overflow-hidden rounded-xl border border-border bg-card">
+						<div key={key} className="overflow-hidden rounded-2xl bg-card">
 							<div className="aspect-square animate-pulse bg-secondary" />
-							<div className="space-y-2 border-t border-border p-4">
+							<div className="space-y-2 p-4">
 								<div className="h-4 w-2/3 animate-pulse rounded bg-secondary" />
 								<div className="h-3 w-1/3 animate-pulse rounded bg-secondary" />
 							</div>
@@ -179,7 +179,7 @@ export function LibraryExplorer() {
 					))}
 				</div>
 			) : error && items.length === 0 ? (
-				<div className="mt-6 flex flex-col items-center gap-3 rounded-xl border border-border bg-card px-6 py-14 text-center">
+				<div className="mt-6 flex flex-col items-center gap-6 rounded-2xl bg-card px-6 py-16 text-center">
 					<ImageOff className="size-8 text-muted-foreground" />
 					<p className="text-sm text-muted-foreground">材质列表加载失败：{error}</p>
 					<Button
@@ -193,7 +193,7 @@ export function LibraryExplorer() {
 					</Button>
 				</div>
 			) : items.length === 0 ? (
-				<div className="mt-6 flex flex-col items-center gap-3 rounded-xl border border-border bg-card px-6 py-14 text-center">
+				<div className="mt-6 flex flex-col items-center gap-6 rounded-2xl bg-card px-6 py-16 text-center">
 					<ImageOff className="size-8 text-muted-foreground" />
 					<p className="text-sm text-muted-foreground">
 						{query ? `没有找到与「${query}」匹配的材质。` : "还没有已发布的材质。"}
@@ -219,19 +219,19 @@ export function LibraryExplorer() {
 							<li key={texture.id}>
 								<a
 									href={`/textures/${texture.id}/`}
-									className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-[border-color,box-shadow] duration-200 hover:border-primary/50 hover:shadow-[0_10px_24px_-16px_oklch(0.56_0.17_48_/_0.5)]"
+									className="group flex h-full flex-col overflow-hidden rounded-2xl bg-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/10 dark:hover:shadow-black/30"
 								>
 									<TexturePreview
 										src={texture.preview_url ?? texture.url}
 										fallbackSrc={texture.url}
 										alt={`${textureName(texture)} 的${textureTypeLabel(texture.texture_type)}预览`}
 									/>
-									<div className="flex flex-1 flex-col gap-2 border-t border-border p-3.5">
+									<div className="flex flex-1 flex-col gap-2 p-4">
 										<span className="truncate text-sm font-semibold text-foreground group-hover:text-primary">
 											{textureName(texture)}
 										</span>
 										<div className="flex flex-wrap items-center gap-1.5 text-xs">
-											<span className="rounded-full bg-secondary px-2 py-0.5 font-medium text-secondary-foreground">
+											<span className="rounded-full bg-background px-2 py-0.5 font-medium text-muted-foreground">
 												{textureTypeLabel(texture.texture_type)}
 											</span>
 											{texture.tags.map((tag) => (

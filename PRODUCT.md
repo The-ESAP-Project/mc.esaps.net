@@ -22,7 +22,6 @@ One place for the server address, the three-step joining path, the modpack downl
 
 - Deployed as static files (`dist/`) served by the AsterYggdrasil landing directory (`frontend.landing_mode = "dir"`); the panel lives under `/app`, APIs under `/api`, and `/textures` is owned by the landing directory.
 - Server address: `mc.esaps.net`; Yggdrasil API root: `https://mc.esaps.net/api/yggdrasil` (launchers that support API Location Indication may use `https://mc.esaps.net`).
-- Live map: `https://map.mc.esaps.host`.
 - Modpack downloads: `https://esap.cc/meowap.in` (mainland China) and `https://esap.cc/meowap.out` (international); the pack bundles the PCL2 launcher.
 - Public texture library API is anonymous and same-origin: `/api/v1/pub/texture-library/tags`, `/textures`, `/textures/{id}`, `/api/v1/pub/texture-previews/{hash}/{file_name}`, `/api/v1/texture-images/{hash}`.
 

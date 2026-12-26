@@ -1,74 +1,48 @@
 ---
-import { ArrowRight, Download, MapPin, UserPlus } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { buttonVariants } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 import { SITE } from "@/lib/site";
 ---
 
-<section class="relative overflow-hidden border-b border-border">
-	<div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-		<div class="rise-in">
-			<h1 class="text-5xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-				喵喵 ap~!
-			</h1>
-			<p class="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-				Minecraft 原版生电服务器，一个温馨友好的社区。注册皮肤站账号，在启动器里用皮肤站登录，就能带着自己的皮肤和朋友一起玩转生存与红石。
-			</p>
-
-			<div class="mt-9 flex flex-wrap items-start gap-3">
-				<a href={SITE.skinSiteEntry} class={cn(buttonVariants({ size: "lg" }), "h-12 px-6 text-base")}>
-					进入皮肤站
-					<ArrowRight />
-				</a>
-				<a href={SITE.skinSiteRegister} class={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-12 px-6 text-base")}>
-					<UserPlus />
-					注册账号
-				</a>
-				<a href="#download" class={cn(buttonVariants({ variant: "ghost", size: "lg" }), "h-12 px-4 text-base")}>
-					<Download />
-					下载整合包
-				</a>
-			</div>
-			<p class="mt-4 text-sm text-muted-foreground">
-				已有正版账号？可以在启动器里直接正版登录，同样欢迎进服。
-			</p>
+<section class="mx-auto max-w-6xl px-6 pt-20 pb-16 lg:pt-28 lg:pb-24">
+	<div class="max-w-3xl">
+		<h1 class="text-5xl font-semibold tracking-[-0.04em] sm:text-6xl lg:text-7xl">
+			喵喵 ap~!
+		</h1>
+		<p class="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+			Minecraft 原版生电服务器。和朋友一起玩生存与红石。
+		</p>
+		<div class="mt-9 flex flex-wrap items-center gap-3">
+			<a href={SITE.skinSiteEntry} class={cn(buttonVariants({ size: "lg" }), "gap-2")}>
+				进入皮肤站
+				<ArrowRight className="size-4" />
+			</a>
+			<a href={SITE.skinSiteRegister} class={buttonVariants({ variant: "secondary", size: "lg" })}>
+				注册账号
+			</a>
+			<a href="#download" class={buttonVariants({ variant: "ghost", size: "lg" })}>
+				下载整合包
+			</a>
 		</div>
+	</div>
 
-		<aside class="rise-in rounded-2xl border border-border bg-card p-6 shadow-[0_10px_30px_-18px_oklch(0.56_0.17_48_/_0.45)] sm:p-7">
-			<h2 class="text-lg font-semibold">进服速览</h2>
-			<p class="mt-1 text-sm text-muted-foreground">两个地址记下来就能进服，点按钮直接复制。</p>
-
-			<dl class="mt-6 grid gap-5">
-				<div>
-					<dt class="text-xs font-semibold tracking-wider text-muted-foreground uppercase">服务器地址</dt>
-					<dd class="mt-2 flex flex-wrap items-center gap-2">
-						<span class="copy-value text-sm font-semibold">{SITE.serverAddress}</span>
-						<CopyButton client:load value={SITE.serverAddress} label="复制地址" size="sm" />
-					</dd>
-				</div>
-				<div>
-					<dt class="text-xs font-semibold tracking-wider text-muted-foreground uppercase">启动器认证服务器</dt>
-					<dd class="mt-2 flex flex-wrap items-center gap-2">
-						<span class="copy-value text-sm">{SITE.authServer}</span>
-						<CopyButton client:load value={SITE.authServer} label="复制认证地址" size="sm" variant="outline" />
-					</dd>
-					<p class="mt-2 text-xs leading-relaxed text-muted-foreground">
-						PCL2、HMCL 等支持 authlib-injector 的启动器里选择「外置登录」后填入。
-					</p>
-				</div>
-			</dl>
-
-			<div class="mt-6 grid gap-2 border-t border-border pt-5 text-sm">
-				<a href={SITE.skinSiteLogin} class="inline-flex items-center gap-2 font-medium text-primary hover:underline">
-					<ArrowRight className="size-4" />
-					登录皮肤站管理角色与皮肤
-				</a>
-				<a href={SITE.map} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-medium text-foreground hover:text-primary">
-					<MapPin className="size-4 text-muted-foreground" />
-					查看实时地图
-				</a>
+	<div class="mt-16 grid gap-4 sm:grid-cols-2 lg:mt-20">
+		<div class="rounded-2xl bg-card p-6">
+			<p class="text-sm text-muted-foreground">服务器地址</p>
+			<div class="mt-3 flex flex-wrap items-center gap-2">
+				<span class="copy-value text-base font-semibold">{SITE.serverAddress}</span>
+				<CopyButton client:load value={SITE.serverAddress} label="复制" copiedLabel="已复制" size="sm" />
 			</div>
-		</aside>
+		</div>
+		<div class="rounded-2xl bg-card p-6">
+			<p class="text-sm text-muted-foreground">启动器认证服务器</p>
+			<div class="mt-3 flex flex-wrap items-center gap-2">
+				<span class="copy-value text-sm">{SITE.authServer}</span>
+				<CopyButton client:load value={SITE.authServer} label="复制" copiedLabel="已复制" size="sm" variant="secondary" />
+			</div>
+			<p class="mt-2 text-xs text-muted-foreground">PCL2 / HMCL 选「外置登录」</p>
+		</div>
 	</div>
 </section>

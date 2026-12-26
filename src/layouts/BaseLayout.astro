@@ -1,7 +1,6 @@
 ---
-import "@fontsource-variable/fredoka";
+import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
-import "@fontsource-variable/nunito";
 import "../styles/globals.css";
 
 interface Props {
@@ -62,6 +61,7 @@ const structuredData = jsonLd ?? {
 
 		<script is:inline>
 			(function () {
+				document.documentElement.classList.add("js");
 				var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 				function updateTheme() {
 					document.documentElement.classList.toggle("dark", darkQuery.matches);
@@ -73,5 +73,22 @@ const structuredData = jsonLd ?? {
 	</head>
 	<body class="antialiased">
 		<slot />
+		<script>
+			(() => {
+				if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+				const io = new IntersectionObserver(
+					(entries) => {
+						for (const entry of entries) {
+							if (entry.isIntersecting) {
+								entry.target.classList.add("revealed");
+								io.unobserve(entry.target);
+							}
+						}
+					},
+					{ threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+				);
+				document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+			})();
+		</script>
 	</body>
 </html>

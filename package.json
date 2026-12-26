@@ -20,9 +20,8 @@
 	},
 	"dependencies": {
 		"@astrojs/react": "^7.1.11",
-		"@fontsource-variable/fredoka": "^6.0.0",
+		"@fontsource-variable/geist": "^6.0.0",
 		"@fontsource-variable/geist-mono": "^6.0.0",
-		"@fontsource-variable/nunito": "^6.0.0",
 		"@radix-ui/react-slot": "^1.5.5",
 		"astro": "^7.5.3",
 		"class-variance-authority": "^0.7.1",

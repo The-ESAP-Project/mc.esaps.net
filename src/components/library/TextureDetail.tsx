@@ -79,17 +79,17 @@ export function TextureDetail({ texture }: TextureDetailProps) {
 
 	return (
 		<div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-			<div className="overflow-hidden rounded-2xl border border-border bg-card">
+			<div className="overflow-hidden rounded-2xl bg-card">
 				<TexturePreview
 					src={texture.preview_url ?? texture.url}
 					fallbackSrc={texture.url}
 					alt={`${name} 的${textureTypeLabel(texture.texture_type)}预览`}
 				/>
-				<div className="flex flex-wrap gap-2 border-t border-border p-4">
+				<div className="flex flex-wrap gap-2 p-4">
 					<a
 						href={texture.url}
 						download={`${name}.png`}
-						className={buttonVariants({ variant: "outline", size: "sm" })}
+						className={buttonVariants({ variant: "secondary", size: "sm" })}
 					>
 						下载原图 PNG
 					</a>
@@ -105,13 +105,15 @@ export function TextureDetail({ texture }: TextureDetailProps) {
 						<ArrowLeft className="size-4" />
 						返回材质库
 					</a>
-					<h1 className="mt-4 text-3xl font-bold break-words sm:text-4xl">{name}</h1>
+					<h1 className="mt-4 text-3xl font-semibold tracking-[-0.03em] break-words sm:text-4xl">
+						{name}
+					</h1>
 					<p className="mt-2 text-sm text-muted-foreground">
 						{textureTypeLabel(texture.texture_type)} · 上传者 {texture.uploader?.name ?? "匿名玩家"}
 					</p>
 				</div>
 
-				<dl className="grid gap-4 rounded-xl border border-border bg-card p-5 text-sm sm:grid-cols-2">
+				<dl className="grid gap-5 rounded-2xl bg-card p-6 text-sm sm:grid-cols-2">
 					<div>
 						<dt className="text-xs text-muted-foreground">类型</dt>
 						<dd className="mt-1 flex items-center gap-1.5 font-medium">
@@ -161,7 +163,7 @@ export function TextureDetail({ texture }: TextureDetailProps) {
 					) : null}
 				</dl>
 
-				<div className="rounded-xl border border-border bg-card p-5">
+				<div className="rounded-2xl bg-card p-6">
 					<h2 className="text-base font-semibold">用这件材质</h2>
 					<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
 						复制到你的衣柜后，在皮肤站里把它绑定到角色档案，启动器登录后就会同步。
@@ -171,7 +173,7 @@ export function TextureDetail({ texture }: TextureDetailProps) {
 							type="button"
 							disabled={copying}
 							onClick={() => void copyToWardrobe()}
-							className={cn(buttonVariants({ variant: copied ? "outline" : "default" }))}
+							className={cn(buttonVariants({ variant: copied ? "secondary" : "default" }))}
 						>
 							{copied ? "已复制到衣柜" : copying ? "复制中…" : "复制到我的衣柜"}
 							<ArrowRight />
