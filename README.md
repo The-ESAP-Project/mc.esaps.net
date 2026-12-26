@@ -1,7 +1,7 @@
 # mc.esaps.net
 
-The homepage for 喵喵ap~!, a Minecraft server. A single static Astro page: it
-prerenders to plain HTML and is deployed as static files.
+The homepage and public texture library for 喵喵 ap~!, a Minecraft server.
+A static Astro site: pages prerender to plain HTML and deploy as static files.
 
 ## Development
 
@@ -19,14 +19,17 @@ bun run format   # biome format --write
 
 ## Structure
 
-- `src/pages/index.astro` — the single page, composing the sections
+- `src/pages/index.astro` — the server homepage
+- `src/pages/textures/` — public texture library list and detail pages
+- `src/components/` — homepage sections, library components, small UI primitives
 - `src/layouts/BaseLayout.astro` — document shell, SEO metadata, theme script
-- `src/components/sections/` — hero, features, download, tutorial, rules
-- `src/components/ui/` — shared button, card, badge, accordion primitives
-- `src/styles/globals.css` — Tailwind v4 theme tokens and utilities
+- `src/lib/` — site constants and public texture library API client
+- `src/styles/globals.css` — Tailwind v4 theme tokens
 - `public/` — favicon, Open Graph image, `robots.txt`
 
-`src/pages/sitemap.xml.ts` emits the sitemap at build time.
+The library detail pages (`/textures/{id}/`) and `sitemap.xml` are generated at
+build time from the live public API; the library list fetches its data in the
+browser.
 
 ## Deployment
 

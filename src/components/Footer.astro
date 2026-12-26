@@ -1,0 +1,56 @@
+---
+import { SITE } from "@/lib/site";
+
+interface Props {
+	base?: string;
+}
+
+const { base = "" } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-card">
+	<div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
+		<div>
+			<a href="/" class="flex items-center gap-2 font-semibold tracking-tight">
+				<span class="grid size-7 place-items-center rounded-lg bg-primary text-xs font-bold text-primary-foreground" aria-hidden="true">ap</span>
+				喵喵 ap~!
+			</a>
+			<p class="mt-4 max-w-48 text-sm leading-relaxed text-muted-foreground">
+				Minecraft 原版生电服务器。
+			</p>
+		</div>
+
+		<nav aria-label="皮肤站">
+			<h3 class="text-sm font-medium">皮肤站</h3>
+			<ul class="mt-4 space-y-2.5 text-sm text-muted-foreground">
+				<li><a href={SITE.skinSiteLogin} class="transition-colors hover:text-foreground">登录</a></li>
+				<li><a href={SITE.skinSiteRegister} class="transition-colors hover:text-foreground">注册账号</a></li>
+				<li><a href={SITE.skinSiteAccount} class="transition-colors hover:text-foreground">角色档案</a></li>
+				<li><a href={SITE.library} class="transition-colors hover:text-foreground">公开材质库</a></li>
+			</ul>
+		</nav>
+
+		<nav aria-label="本页">
+			<h3 class="text-sm font-medium">本页</h3>
+			<ul class="mt-4 space-y-2.5 text-sm text-muted-foreground">
+				<li><a href={`${base}#join`} class="transition-colors hover:text-foreground">进服</a></li>
+				<li><a href={`${base}#download`} class="transition-colors hover:text-foreground">整合包</a></li>
+				<li><a href={`${base}#features`} class="transition-colors hover:text-foreground">特色</a></li>
+				<li><a href={`${base}#rules`} class="transition-colors hover:text-foreground">规则</a></li>
+			</ul>
+		</nav>
+
+		<nav aria-label="其他">
+			<h3 class="text-sm font-medium">其他</h3>
+			<ul class="mt-4 space-y-2.5 text-sm text-muted-foreground">
+				<li><a href={SITE.terms} class="transition-colors hover:text-foreground">服务条款</a></li>
+				<li><a href={SITE.privacy} class="transition-colors hover:text-foreground">隐私政策</a></li>
+			</ul>
+		</nav>
+	</div>
+
+	<div class="mx-auto max-w-6xl px-6 pb-10 text-xs text-muted-foreground">
+		© {year} The ESAP Project
+	</div>
+</footer>

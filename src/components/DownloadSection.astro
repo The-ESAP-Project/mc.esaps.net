@@ -1,0 +1,47 @@
+---
+import { Download } from "lucide-react";
+import { buttonVariants } from "@/components/ui/Button";
+import { SITE } from "@/lib/site";
+---
+
+<section id="download" data-reveal class="bg-card scroll-mt-24">
+	<div class="mx-auto max-w-6xl px-6 py-20 lg:py-28">
+		<h2 class="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">下载整合包</h2>
+		<p class="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+			选一个离你近的下载源。整合包里已经放好 PCL2，解压就能用。
+		</p>
+
+		<div class="mt-12 grid gap-4 md:grid-cols-2">
+			<div class="flex flex-col rounded-2xl bg-background p-7">
+				<h3 class="text-lg font-semibold tracking-tight">国内下载</h3>
+				<p class="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+					中国大陆用户推荐。
+				</p>
+				<a href={SITE.modpack.cn} target="_blank" rel="noopener noreferrer" class={`${buttonVariants({ size: "lg" })} mt-6 w-full gap-2`}>
+					<Download className="size-4" />
+					立即下载
+				</a>
+				<p class="mt-2 text-center font-mono text-xs text-muted-foreground">esap.cc/meowap.in</p>
+			</div>
+
+			<div class="flex flex-col rounded-2xl bg-background p-7">
+				<h3 class="text-lg font-semibold tracking-tight">国外下载</h3>
+				<p class="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+					海外访问更快，内容相同。
+				</p>
+				<a href={SITE.modpack.intl} target="_blank" rel="noopener noreferrer" class={`${buttonVariants({ variant: "secondary", size: "lg" })} mt-6 w-full gap-2`}>
+					<Download className="size-4" />
+					Download
+				</a>
+				<p class="mt-2 text-center font-mono text-xs text-muted-foreground">esap.cc/meowap.out</p>
+			</div>
+		</div>
+
+		<ul class="mt-8 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
+			<li>整合包已内置 PCL2 启动器</li>
+			<li>登录方式选正版或皮肤站外置登录</li>
+			<li>建议分配至少 4GB 内存</li>
+			<li>下载失败时换另一个源</li>
+		</ul>
+	</div>
+</section>

@@ -1,22 +1,25 @@
 ---
-import AnnouncementBar from "@/components/AnnouncementBar.astro";
-import { AboutSection } from "@/components/sections/about-section";
-import { DownloadSection } from "@/components/sections/download-section";
-import { HeroSection } from "@/components/sections/hero-section";
-import { RulesSection } from "@/components/sections/rules-section";
-import { TutorialSection } from "@/components/sections/tutorial-section";
-import FooterSection from "@/components/sections/FooterSection.astro";
+import DownloadSection from "@/components/DownloadSection.astro";
+import Features from "@/components/Features.astro";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import Hero from "@/components/Hero.astro";
+import JoinSteps from "@/components/JoinSteps.astro";
+import RulesSection from "@/components/RulesSection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
 <BaseLayout>
-	<main class="min-h-screen bg-background pt-9">
-		<AnnouncementBar />
-		<HeroSection client:load />
-		<AboutSection client:visible />
-		<DownloadSection client:visible />
-		<TutorialSection client:visible />
-		<RulesSection client:visible />
-		<FooterSection />
+	<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
+		跳到主要内容
+	</a>
+	<Header />
+	<main id="main">
+		<Hero />
+		<JoinSteps />
+		<Features />
+		<DownloadSection />
+		<RulesSection />
 	</main>
+	<Footer />
 </BaseLayout>

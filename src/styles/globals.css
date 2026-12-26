@@ -1,276 +1,170 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * D9 framing: surfaces step by lightness (surface-1 → surface-2 → surface-3)
+ * instead of outlines. Borders stay on inputs, hairlines and overlays only.
+ * Warm charcoal dark theme, orange accent.
+ */
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
-	--font-sans: "Nunito Variable", system-ui, sans-serif;
-	--font-heading: "Fredoka Variable", system-ui, sans-serif;
-	--font-mono: "Geist Mono Variable", ui-monospace, monospace;
-	--color-sidebar-ring: var(--sidebar-ring);
-	--color-sidebar-border: var(--sidebar-border);
-	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-	--color-sidebar-accent: var(--sidebar-accent);
-	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-	--color-sidebar-primary: var(--sidebar-primary);
-	--color-sidebar-foreground: var(--sidebar-foreground);
-	--color-sidebar: var(--sidebar);
-	--color-chart-5: var(--chart-5);
-	--color-chart-4: var(--chart-4);
-	--color-chart-3: var(--chart-3);
-	--color-chart-2: var(--chart-2);
-	--color-chart-1: var(--chart-1);
-	--color-ring: var(--ring);
-	--color-input: var(--input);
-	--color-border: var(--border);
-	--color-destructive: var(--destructive);
-	--color-accent-foreground: var(--accent-foreground);
-	--color-accent: var(--accent);
-	--color-muted-foreground: var(--muted-foreground);
-	--color-muted: var(--muted);
-	--color-secondary-foreground: var(--secondary-foreground);
-	--color-secondary: var(--secondary);
-	--color-primary-foreground: var(--primary-foreground);
-	--color-primary: var(--primary);
-	--color-popover-foreground: var(--popover-foreground);
-	--color-popover: var(--popover);
-	--color-card-foreground: var(--card-foreground);
 	--color-card: var(--card);
-	--radius-sm: calc(var(--radius) - 4px);
-	--radius-md: calc(var(--radius) - 2px);
+	--color-card-foreground: var(--card-foreground);
+	--color-raised: var(--raised);
+	--color-raised-foreground: var(--foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--font-sans: "Geist Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+	--font-mono: "Geist Mono Variable", ui-monospace, monospace;
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
 	--radius-lg: var(--radius);
-	--radius-xl: calc(var(--radius) + 4px);
-	--radius-2xl: calc(var(--radius) + 8px);
-	--radius-3xl: calc(var(--radius) + 12px);
-	--radius-4xl: calc(var(--radius) + 16px);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
 }
 
 :root {
-	--radius: 0.75rem;
-	/* 背景系统 - 浅色暖调 */
-	--background: oklch(0.98 0.005 60);
-	--foreground: oklch(0.15 0.01 60);
-	/* 卡片 - 纯白 */
-	--card: oklch(1 0 0);
-	--card-foreground: oklch(0.15 0.01 60);
+	color-scheme: light;
+	/* D9 三级明度台阶：背景 → 披层 → 卡片 */
+	--background: oklch(0.986 0.002 255);
+	--card: oklch(0.955 0.004 255);
+	--card-foreground: oklch(0.205 0.012 255);
+	--raised: oklch(1 0 0);
+	--foreground: oklch(0.205 0.012 255);
 	--popover: oklch(1 0 0);
-	--popover-foreground: oklch(0.15 0.01 60);
-	/* 主色 - 活力橙 */
-	--primary: oklch(0.65 0.18 55);
-	--primary-foreground: oklch(0.98 0 0);
-	/* 次要色 - 浅暖灰 */
-	--secondary: oklch(0.94 0.01 60);
-	--secondary-foreground: oklch(0.25 0.01 60);
-	--muted: oklch(0.94 0.01 60);
-	--muted-foreground: oklch(0.45 0.02 60);
-	--accent: oklch(0.96 0.02 55);
-	--accent-foreground: oklch(0.25 0.01 60);
-	--destructive: oklch(0.55 0.22 25);
-	/* 边框 - 浅色系 */
-	--border: oklch(0.88 0.01 60);
-	--input: oklch(0.94 0.01 60);
-	--ring: oklch(0.65 0.18 55);
-	/* 图表色 - 暖色系 */
-	--chart-1: oklch(0.65 0.18 55);
-	--chart-2: oklch(0.7 0.15 80);
-	--chart-3: oklch(0.6 0.15 35);
-	--chart-4: oklch(0.55 0.12 20);
-	--chart-5: oklch(0.75 0.1 90);
-	--sidebar: oklch(0.96 0.005 60);
-	--sidebar-foreground: oklch(0.15 0.01 60);
-	--sidebar-primary: oklch(0.65 0.18 55);
-	--sidebar-primary-foreground: oklch(0.98 0 0);
-	--sidebar-accent: oklch(0.94 0.01 60);
-	--sidebar-accent-foreground: oklch(0.25 0.01 60);
-	--sidebar-border: oklch(0.88 0.01 60);
-	--sidebar-ring: oklch(0.65 0.18 55);
+	--popover-foreground: oklch(0.205 0.012 255);
+	/* 橙：D9 orange 档位，白字对比合格 */
+	--primary: oklch(0.56 0.17 38.402);
+	--primary-foreground: oklch(0.985 0 0);
+	--secondary: oklch(0.955 0.004 255);
+	--secondary-foreground: oklch(0.245 0.014 255);
+	--muted: oklch(0.955 0.004 255);
+	--muted-foreground: oklch(0.485 0.018 255);
+	--accent: oklch(0.958 0.02 54);
+	--accent-foreground: oklch(0.28 0.046 54);
+	--destructive: oklch(0.577 0.245 27.325);
+	--border: oklch(0.885 0.006 255);
+	--input: oklch(0.885 0.006 255);
+	--ring: oklch(0.56 0.17 38.402);
+	--radius: 0.75rem;
 }
 
 .dark {
-	/* 深色模式 - 暖调深色 */
-	--background: oklch(0.13 0.015 60);
-	--foreground: oklch(0.92 0.01 60);
-	/* 卡片 - 稍亮的深色 */
-	--card: oklch(0.18 0.012 60);
-	--card-foreground: oklch(0.92 0.01 60);
-	--popover: oklch(0.18 0.012 60);
-	--popover-foreground: oklch(0.92 0.01 60);
-	/* 主色 - 暗底需要更亮的橙 */
-	--primary: oklch(0.72 0.16 55);
-	--primary-foreground: oklch(0.13 0.015 60);
-	/* 次要色 - 深暖灰 */
-	--secondary: oklch(0.22 0.01 60);
-	--secondary-foreground: oklch(0.88 0.01 60);
-	--muted: oklch(0.22 0.01 60);
-	--muted-foreground: oklch(0.6 0.02 60);
-	--accent: oklch(0.25 0.015 55);
-	--accent-foreground: oklch(0.92 0.01 60);
-	--destructive: oklch(0.55 0.22 25);
-	/* 边框 - 深色系 */
-	--border: oklch(0.28 0.01 60);
-	--input: oklch(0.22 0.01 60);
-	--ring: oklch(0.72 0.16 55);
-	/* 图表色 - 暗底版本 */
-	--chart-1: oklch(0.72 0.16 55);
-	--chart-2: oklch(0.75 0.14 80);
-	--chart-3: oklch(0.65 0.14 35);
-	--chart-4: oklch(0.6 0.12 20);
-	--chart-5: oklch(0.78 0.1 90);
-	--sidebar: oklch(0.15 0.012 60);
-	--sidebar-foreground: oklch(0.92 0.01 60);
-	--sidebar-primary: oklch(0.72 0.16 55);
-	--sidebar-primary-foreground: oklch(0.13 0.015 60);
-	--sidebar-accent: oklch(0.22 0.01 60);
-	--sidebar-accent-foreground: oklch(0.88 0.01 60);
-	--sidebar-border: oklch(0.28 0.01 60);
-	--sidebar-ring: oklch(0.72 0.16 55);
+	color-scheme: dark;
+	/* D9 暖夜色：中性层 hue 65（暖炭棕），chroma 压低避免发黄 */
+	--background: oklch(0.16 0.008 65);
+	--card: oklch(0.19 0.009 65);
+	--card-foreground: oklch(0.952 0.006 80);
+	--raised: oklch(0.235 0.01 65);
+	--foreground: oklch(0.952 0.006 80);
+	--popover: oklch(0.235 0.01 65);
+	--popover-foreground: oklch(0.952 0.006 80);
+	--primary: oklch(0.72 0.17 38.402);
+	--primary-foreground: oklch(0.15 0.01 65);
+	--secondary: oklch(0.235 0.01 65);
+	--secondary-foreground: oklch(0.94 0.006 80);
+	--muted: oklch(0.29 0.011 65);
+	--muted-foreground: oklch(0.715 0.018 75);
+	--accent: oklch(0.315 0.045 54);
+	--accent-foreground: oklch(0.96 0.01 75);
+	--destructive: oklch(0.704 0.191 22.216);
+	--border: oklch(1 0 0 / 14%);
+	--input: oklch(1 0 0 / 18%);
+	--ring: oklch(0.72 0.17 38.402);
 }
 
 @layer base {
 	* {
-		@apply border-border outline-ring/50;
+		border-color: var(--border);
+	}
+	html {
+		scroll-behavior: smooth;
+		scroll-padding-top: 1.5rem;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
 	}
 	body {
 		@apply bg-background text-foreground antialiased;
+		font-family: var(--font-sans);
+		line-height: 1.65;
+		-webkit-font-smoothing: antialiased;
 	}
 	h1,
 	h2,
 	h3,
-	h4,
-	h5,
-	h6 {
-		font-family: var(--font-heading);
+	h4 {
+		letter-spacing: -0.02em;
+		line-height: 1.15;
+	}
+	code,
+	pre,
+	.font-mono {
+		font-family: var(--font-mono);
+	}
+	::selection {
+		background: var(--primary);
+		color: var(--primary-foreground);
+	}
+	:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 2px;
 	}
 }
 
-/* 滚动条样式 */
-::-webkit-scrollbar {
-	width: 8px;
+/* D9 行内代码值：服务器地址、认证服务器这类可复制的值用浅色块承载，不加边框 */
+.copy-value {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	max-width: 100%;
+	border-radius: var(--radius-md);
+	background: var(--background);
+	padding: 0.375rem 0.625rem;
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	line-height: 1.4;
+	color: var(--foreground);
+	overflow-wrap: anywhere;
 }
 
-::-webkit-scrollbar-track {
-	background: transparent;
+/* 像素材质预览放大时保持锐利边缘 */
+.pixelated {
+	image-rendering: pixelated;
 }
 
-::-webkit-scrollbar-thumb {
-	background: oklch(0.75 0.08 55);
-	border-radius: 4px;
+/* 区块滚动入场（同 D9 landing）：仅 JS 可用时启用，reduced-motion 整段不播 */
+@keyframes reveal-in {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+		filter: blur(4px);
+	}
 }
 
-::-webkit-scrollbar-thumb:hover {
-	background: oklch(0.65 0.12 55);
+.js [data-reveal]:not(.revealed) {
+	opacity: 0;
 }
-
-.dark ::-webkit-scrollbar-thumb {
-	background: oklch(0.35 0.06 55);
+.js [data-reveal].revealed {
+	animation: reveal-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-
-.dark ::-webkit-scrollbar-thumb:hover {
-	background: oklch(0.45 0.08 55);
-}
-
-/* 选中文字样式 */
-::selection {
-	background: oklch(0.65 0.18 55 / 0.25);
-	color: oklch(0.15 0.01 60);
-}
-.dark ::selection {
-	background: oklch(0.72 0.16 55 / 0.35);
-	color: oklch(0.95 0.01 60);
-}
-
-/* 渐变背景工具类 */
-.gradient-warm {
-	background: linear-gradient(
-		135deg,
-		oklch(0.98 0.005 60) 0%,
-		oklch(0.96 0.02 55) 50%,
-		oklch(0.98 0.01 70) 100%
-	);
-}
-.dark .gradient-warm {
-	background: linear-gradient(
-		135deg,
-		oklch(0.13 0.015 60) 0%,
-		oklch(0.15 0.02 55) 50%,
-		oklch(0.14 0.01 70) 100%
-	);
-}
-
-.gradient-hero {
-	background:
-		radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.65 0.18 55 / 0.15), transparent),
-		radial-gradient(ellipse 60% 40% at 80% 50%, oklch(0.7 0.15 80 / 0.1), transparent),
-		linear-gradient(180deg, oklch(0.98 0.005 60) 0%, oklch(0.96 0.015 55) 100%);
-}
-.dark .gradient-hero {
-	background:
-		radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.72 0.16 55 / 0.25), transparent),
-		radial-gradient(ellipse 60% 40% at 80% 50%, oklch(0.75 0.14 80 / 0.15), transparent),
-		linear-gradient(180deg, oklch(0.13 0.015 60) 0%, oklch(0.11 0.012 55) 100%);
-}
-
-/* 光效 */
-.glow-primary {
-	box-shadow:
-		0 0 20px oklch(0.65 0.18 55 / 0.2),
-		0 0 40px oklch(0.65 0.18 55 / 0.1);
-}
-.dark .glow-primary {
-	box-shadow:
-		0 0 20px oklch(0.72 0.16 55 / 0.35),
-		0 0 40px oklch(0.72 0.16 55 / 0.2);
-}
-
-/* 卡片悬浮效果 */
-.card-hover {
-	transition:
-		transform 0.2s ease,
-		box-shadow 0.2s ease;
-}
-.card-hover:hover {
-	transform: translateY(-2px);
-	box-shadow:
-		0 8px 30px oklch(0.65 0.18 55 / 0.12),
-		0 0 0 1px oklch(0.65 0.18 55 / 0.08);
-}
-.dark .card-hover:hover {
-	box-shadow:
-		0 8px 30px oklch(0.72 0.16 55 / 0.2),
-		0 0 0 1px oklch(0.72 0.16 55 / 0.15);
-}
-
-/* 渐变文字 */
-.text-gradient {
-	background: linear-gradient(135deg, oklch(0.55 0.2 45), oklch(0.65 0.18 55), oklch(0.7 0.15 70));
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent;
-	background-clip: text;
-}
-.dark .text-gradient {
-	background: linear-gradient(
-		135deg,
-		oklch(0.65 0.18 45),
-		oklch(0.72 0.16 55),
-		oklch(0.78 0.14 70)
-	);
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent;
-	background-clip: text;
-}
-
-/* 装饰性网格背景 */
-.bg-grid {
-	background-image:
-		linear-gradient(oklch(0.65 0.18 55 / 0.03) 1px, transparent 1px),
-		linear-gradient(90deg, oklch(0.65 0.18 55 / 0.03) 1px, transparent 1px);
-	background-size: 40px 40px;
-}
-.dark .bg-grid {
-	background-image:
-		linear-gradient(oklch(0.72 0.16 55 / 0.08) 1px, transparent 1px),
-		linear-gradient(90deg, oklch(0.72 0.16 55 / 0.08) 1px, transparent 1px);
-	background-size: 40px 40px;
+@media (prefers-reduced-motion: reduce) {
+	.js [data-reveal]:not(.revealed) {
+		opacity: 1;
+	}
 }
