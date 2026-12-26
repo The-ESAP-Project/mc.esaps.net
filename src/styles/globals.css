@@ -6,9 +6,9 @@
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
-	--font-sans: var(--font-nunito), system-ui, sans-serif;
-	--font-heading: var(--font-fredoka), system-ui, sans-serif;
-	--font-mono: var(--font-geist-mono);
+	--font-sans: "Nunito Variable", system-ui, sans-serif;
+	--font-heading: "Fredoka Variable", system-ui, sans-serif;
+	--font-mono: "Geist Mono Variable", ui-monospace, monospace;
 	--color-sidebar-ring: var(--sidebar-ring);
 	--color-sidebar-border: var(--sidebar-border);
 	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -200,34 +200,46 @@
 }
 
 .gradient-hero {
-	background: radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.65 0.18 55 / 0.15), transparent),
+	background:
+		radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.65 0.18 55 / 0.15), transparent),
 		radial-gradient(ellipse 60% 40% at 80% 50%, oklch(0.7 0.15 80 / 0.1), transparent),
 		linear-gradient(180deg, oklch(0.98 0.005 60) 0%, oklch(0.96 0.015 55) 100%);
 }
 .dark .gradient-hero {
-	background: radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.72 0.16 55 / 0.25), transparent),
+	background:
+		radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.72 0.16 55 / 0.25), transparent),
 		radial-gradient(ellipse 60% 40% at 80% 50%, oklch(0.75 0.14 80 / 0.15), transparent),
 		linear-gradient(180deg, oklch(0.13 0.015 60) 0%, oklch(0.11 0.012 55) 100%);
 }
 
 /* 光效 */
 .glow-primary {
-	box-shadow: 0 0 20px oklch(0.65 0.18 55 / 0.2), 0 0 40px oklch(0.65 0.18 55 / 0.1);
+	box-shadow:
+		0 0 20px oklch(0.65 0.18 55 / 0.2),
+		0 0 40px oklch(0.65 0.18 55 / 0.1);
 }
 .dark .glow-primary {
-	box-shadow: 0 0 20px oklch(0.72 0.16 55 / 0.35), 0 0 40px oklch(0.72 0.16 55 / 0.2);
+	box-shadow:
+		0 0 20px oklch(0.72 0.16 55 / 0.35),
+		0 0 40px oklch(0.72 0.16 55 / 0.2);
 }
 
 /* 卡片悬浮效果 */
 .card-hover {
-	transition: transform 0.2s ease, box-shadow 0.2s ease;
+	transition:
+		transform 0.2s ease,
+		box-shadow 0.2s ease;
 }
 .card-hover:hover {
 	transform: translateY(-2px);
-	box-shadow: 0 8px 30px oklch(0.65 0.18 55 / 0.12), 0 0 0 1px oklch(0.65 0.18 55 / 0.08);
+	box-shadow:
+		0 8px 30px oklch(0.65 0.18 55 / 0.12),
+		0 0 0 1px oklch(0.65 0.18 55 / 0.08);
 }
 .dark .card-hover:hover {
-	box-shadow: 0 8px 30px oklch(0.72 0.16 55 / 0.2), 0 0 0 1px oklch(0.72 0.16 55 / 0.15);
+	box-shadow:
+		0 8px 30px oklch(0.72 0.16 55 / 0.2),
+		0 0 0 1px oklch(0.72 0.16 55 / 0.15);
 }
 
 /* 渐变文字 */
@@ -238,7 +250,12 @@
 	background-clip: text;
 }
 .dark .text-gradient {
-	background: linear-gradient(135deg, oklch(0.65 0.18 45), oklch(0.72 0.16 55), oklch(0.78 0.14 70));
+	background: linear-gradient(
+		135deg,
+		oklch(0.65 0.18 45),
+		oklch(0.72 0.16 55),
+		oklch(0.78 0.14 70)
+	);
 	-webkit-background-clip: text;
 	-webkit-text-fill-color: transparent;
 	background-clip: text;
@@ -246,12 +263,14 @@
 
 /* 装饰性网格背景 */
 .bg-grid {
-	background-image: linear-gradient(oklch(0.65 0.18 55 / 0.03) 1px, transparent 1px),
+	background-image:
+		linear-gradient(oklch(0.65 0.18 55 / 0.03) 1px, transparent 1px),
 		linear-gradient(90deg, oklch(0.65 0.18 55 / 0.03) 1px, transparent 1px);
 	background-size: 40px 40px;
 }
 .dark .bg-grid {
-	background-image: linear-gradient(oklch(0.72 0.16 55 / 0.08) 1px, transparent 1px),
+	background-image:
+		linear-gradient(oklch(0.72 0.16 55 / 0.08) 1px, transparent 1px),
 		linear-gradient(90deg, oklch(0.72 0.16 55 / 0.08) 1px, transparent 1px);
 	background-size: 40px 40px;
 }

@@ -1,9 +1,7 @@
-"use client";
-
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import { AlertTriangle, Handshake, ShieldX, TreePine, Users } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 
 const rules = [
 	{
